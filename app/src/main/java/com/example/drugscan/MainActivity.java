@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         add(card,title.isEmpty()?"Drug label":title,22,ink,true); if(!generic.isEmpty()&&!generic.equalsIgnoreCase(title)) add(card,"Active ingredient: "+generic,14,muted,false);
         String maker=first(o,"openfda","manufacturer_name"); if(!maker.isEmpty())add(card,"Manufacturer: "+maker,13,muted,false);
         section(card,"What it is used for",field(o,"indications_and_usage","purpose")); section(card,"Active ingredients",field(o,"active_ingredient")); section(card,"Directions",field(o,"dosage_and_administration")); section(card,"Warnings",field(o,"warnings","warnings_and_cautions","boxed_warning")); section(card,"Possible side effects",field(o,"adverse_reactions")); section(card,"Do not use if",field(o,"contraindications"));
-        String updated=first(o,"effective_time"); if(!updated.isEmpty()) add(card,"Label updated: "+updated,12,muted,false);
+        String updated=o.optString("effective_time", ""); if(!updated.isEmpty()) add(card,"Label updated: "+updated,12,muted,false);
     }
     private String field(JSONObject o,String...keys){for(String k:keys){JSONArray a=o.optJSONArray(k);if(a!=null&&a.length()>0){String x=a.optString(0,"").trim();if(!x.isEmpty())return x;}}return "";}
     private String first(JSONObject o,String object,String key){JSONObject f=o.optJSONObject(object);if(f==null)return "";JSONArray a=f.optJSONArray(key);return a==null||a.length()==0?"":a.optString(0,"");}
@@ -112,3 +112,4 @@ public class MainActivity extends AppCompatActivity {
     private void chooseLine(List<String> lines){String[] options=lines.toArray(new String[0]);new AlertDialog.Builder(this).setTitle("Choose the medicine name").setItems(options,(d,i)->{query.setText(options[i]);findDrug();}).setNegativeButton("Cancel",null).show();}
     @Override protected void onDestroy(){super.onDestroy();io.shutdown();}
 }
+
